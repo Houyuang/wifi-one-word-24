@@ -14,6 +14,10 @@ if (note.length > 8) {
   console.error(`note check failed: ${note.length} words`);
   process.exit(1);
 }
+if (entry.split("—")[0].trim().includes(" ")) {
+  console.error("form check failed: headword is not one word");
+  process.exit(1);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output/entry.txt";
 const outPath = outDir.endsWith("entry.txt") ? outDir : join(outDir, "entry.txt");
